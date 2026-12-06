@@ -1,0 +1,116 @@
+================================================================================
+                       DATA SCIENCE PROJECT EVALUATION REPORT
+================================================================================
+Project Unique ID : CP-20261204-9845C656
+Submission Date   : 2026-12-04 13:45:44
+Evaluation Status : COMPLETED
+Overall Score     : 75.00 / 100
+Final Grade       : B
+================================================================================
+
+[1] CANDIDATE PROJECT CONTEXT / ANALYSIS
+--------------------------------------------------------------------------------
+This project focuses on predicting individual medical insurance charges using Machine Learning techniques.
+
+The Insurance dataset contains 1,338 observations and includes features such as age, gender, BMI, number of children, smoking status, residential region, and insurance charges.
+
+The project involved data analysis, data preprocessing, feature selection, model training, evaluation, and comparison.
+
+During preprocessing, categorical features were converted into numerical values using One-Hot Encoding. The dataset was divided into 80% training data and 20% testing data. StandardScaler was applied to standardize the numerical features.
+
+Four Machine Learning algorithms were implemented and evaluated:
+
+Linear Regression
+
+Decision Tree Regressor
+
+Random Forest Regressor
+
+Gradient Boosting Regressor
+
+The models were evaluated using Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), and R² Score.
+
+Among all the models, Gradient Boosting Regressor achieved the best performance with an R² Score of approximately 90.09%, MAE of 2517.47, and RMSE of 4268.28.
+
+Finally, the best-performing model and StandardScaler were saved using Joblib. A prediction system was also implemented to estimate insurance charges for new customer inputs.
+
+The project demonstrates how Machine Learning can be used to analyze insurance data and predict medical insurance costs based on customer-related factors.
+
+[2] AUTOMATED VERIFICATION SUMMARY
+--------------------------------------------------------------------------------
+Project archive extracted and verified successfully against project deliverables requirements.
+
+[3] DETAILED EVALUATION & ASSESSMENT BREAKDOWN
+================================================================================
+
+--- 1. EDA ---
+
+[Present Implementation]
+The submission provides a broad and relevant exploratory analysis for the insurance regression problem. Dataset structure, data types, descriptive statistics, missing values, duplicate records, categorical distributions, and numerical summaries are examined. Appropriate visualizations are used, including boxplots for numerical variables, scatterplots for age and BMI against charges, and boxplots for charges across children, region, and sex categories. Smoking status is also analyzed using grouped statistics and a bar chart.
+
+The observations are generally connected to the visual results. Important patterns are identified, including higher charges among smokers, the relationship between age and charges, limited influence of sex and children individually, and the presence of high-value charges. Outliers are investigated using both boxplots and the IQR method. The decision not to remove potential outliers is reasonably justified because many appear to be genuine high-cost medical records.
+
+[Scope for Improvement]
+The EDA could include distribution plots such as histograms or KDE plots for all numerical variables, particularly charges, age, BMI, and children. This would provide clearer evidence of skewness and distribution shape. Categorical variables could also be presented with count plots for more direct visualization of category balance.
+
+The analysis could quantify relationships more thoroughly using group-wise medians, confidence intervals, or interaction analysis, especially for smoker status combined with age and BMI. The correlation analysis only includes numerical columns, so the influence of encoded categorical variables is not represented in the heatmap. Some observations are repetitive and could be made more concise. Outlier analysis could also distinguish between target-value outliers and feature outliers more explicitly.
+
+--------------------------------------------------------------------------------
+
+--- 2. PREPROCESSING ---
+
+[Present Implementation]
+Missing values and duplicate records are checked, and the identified duplicate is removed before modeling. Categorical variables are converted using one-hot encoding with drop_first=True, which is suitable for the selected regression models and avoids unnecessary redundancy. The target is separated correctly from the input features.
+
+The train-test split is performed before fitting the scaler. StandardScaler is fitted only on the training data and then applied to the test data, avoiding direct scaling leakage. The preprocessing choices are generally appropriate for linear regression and are implemented consistently across the models.
+
+[Scope for Improvement]
+A reproducible preprocessing Pipeline and ColumnTransformer should be used instead of manually encoding the full dataset and scaling the resulting matrices. This would make the workflow safer for future data and reduce the risk of feature-order mismatches during deployment. The saved model and scaler currently require manually constructing the exact encoded feature columns for new customers.
+
+Scaling is not required for decision trees, random forests, or gradient boosting, although it does not generally prevent them from working. Separate preprocessing strategies could be used for linear and tree-based models. The submission should also verify data types and category values more explicitly, document why the duplicate is considered a duplicate, and confirm that no data leakage occurs through all preprocessing steps.
+
+--------------------------------------------------------------------------------
+
+--- 3. MODEL BUILDING ---
+
+[Present Implementation]
+Four suitable regression models are implemented: Linear Regression, Decision Tree Regressor, Random Forest Regressor, and Gradient Boosting Regressor. MAE, RMSE, and R² are appropriate metrics for continuous insurance-charge prediction. Results are collected in a comparison table, and the models are ranked using R² while also considering MAE and RMSE.
+
+The comparison is clear and supports the selection of Gradient Boosting. It achieves the lowest reported MAE and RMSE and the highest R² score. The actual-versus-predicted plot provides an additional visual evaluation, and feature importance analysis adds useful interpretation for the gradient boosting model. Model persistence and a sample prediction are also demonstrated.
+
+[Scope for Improvement]
+Basic hyperparameter tuning is largely absent. The models mainly use default settings, while the gradient boosting parameters appear manually selected rather than optimized through GridSearchCV or RandomizedSearchCV. Cross-validation should be added to obtain more reliable performance estimates and reduce dependence on a single train-test split.
+
+Model comparison should include cross-validated scores and, ideally, a validation or test strategy that is clearly separated from tuning. Residual plots, residual distribution analysis, and error analysis by smoker status or charge range would provide deeper evaluation. The comparison table should use consistent rounding because the conclusion reports 90.08% while the detailed report reports 90.09%. Feature importance should be interpreted cautiously, and permutation importance or model-agnostic interpretation could complement the built-in importance values.
+
+--------------------------------------------------------------------------------
+
+--- 4. CONCLUSION ---
+
+[Present Implementation]
+The conclusion clearly identifies Gradient Boosting as the best-performing model and supports the decision using all three reported evaluation metrics. The final project summary covers the main workflow, including EDA, cleaning, encoding, scaling, model training, comparison, saving the model, and generating a sample prediction. The statement that further validation is needed before production use is appropriate.
+
+[Scope for Improvement]
+The conclusion should discuss specific limitations, including the relatively small dataset, reliance on one train-test split, lack of hyperparameter tuning, absence of cross-validation, and possible sensitivity to extreme charge values. It should also explain the practical meaning of the MAE, such as the typical prediction error being approximately 2,517 monetary units.
+
+Potential improvements should include cross-validation, systematic tuning, residual analysis, external validation, monitoring after deployment, and testing on newer or more representative insurance data. The limitations of using feature importance from gradient boosting and the need to preserve the exact feature schema during deployment should also be mentioned.
+
+--------------------------------------------------------------------------------
+
+--- 5. OVERALL FEEDBACK ---
+
+[Present Implementation]
+The submission is well structured and demonstrates a complete basic regression workflow. It includes meaningful EDA, data-quality checks, duplicate handling, suitable categorical encoding, train-test splitting, scaling, multiple regression models, relevant evaluation metrics, model comparison, visualization of predictions, feature importance, model saving, and sample inference.
+
+The reasoning is generally logical, and the selected best model is supported by the reported results. The project demonstrates a solid understanding of introductory data analysis and machine learning concepts. The notebook also provides useful written observations throughout the analysis.
+
+[Scope for Improvement]
+The main gaps are the absence of genuine hyperparameter tuning and cross-validation, limited discussion of modeling limitations, and the lack of a robust pipeline for preprocessing and deployment. EDA could be expanded with distribution-focused charts and more quantitative interaction analysis. Model evaluation could be strengthened with residual diagnostics and subgroup error analysis.
+
+The notebook would also benefit from consolidating repeated evaluation code into reusable functions, using consistent rounding and terminology, documenting assumptions more clearly, and ensuring that the saved deployment workflow automatically applies the same feature names and ordering used during training.
+
+--------------------------------------------------------------------------------
+
+================================================================================
+            Generated automatically by DataMites LMS Evaluation System
+================================================================================
